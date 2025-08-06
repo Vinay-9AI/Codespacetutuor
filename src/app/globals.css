@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import 'tailwindcss';
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* Shadcn/UI Base Colors - Dark Theme Dominant due to website design */
+  --color-background: #0B1426; /* Deep Space Blue - Primary background */
+  --color-foreground: #F8FAFC; /* Space White - Text on primary background */
+
+  --color-card: #151F33; /* Slightly lighter than background for cards */
+  --color-card-foreground: #F8FAFC;
+
+  --color-popover: #151F33;
+  --color-popover-foreground: #F8FAFC;
+
+  --color-primary: #FFD700; /* Stellar Gold - Accent for interactive elements */
+  --color-primary-foreground: #0B1426; /* Deep Space Blue - Text on primary color */
+
+  --color-secondary: #2A2F42; /* Cosmic Gray - For secondary elements/buttons */
+  --color-secondary-foreground: #F8FAFC;
+
+  --color-muted: #2A2F42;
+  --color-muted-foreground: #9C9EA3; /* Lighter gray for muted text */
+
+  --color-accent: #4F46E5; /* Nebula Purple - Accent for highlights/active states */
+  --color-accent-foreground: #F8FAFC;
+
+  --color-destructive: #EF4444; /* Standard red for destructive actions */
+  --color-destructive-foreground: #F8FAFC;
+
+  --color-border: #2A2F42;
+  --color-input: #2A2F42;
+  --color-ring: #FFD700; /* Ring color matches primary accent */
+
+  /* Chart Colors (Arbitrary for a space theme) */
+  --color-chart-1: #FFD700; /* Gold */
+  --color-chart-2: #8BE7FF; /* Light Blue */
+  --color-chart-3: #BE93FD; /* Light Purple */
+  --color-chart-4: #F28C28; /* Orange */
+  --color-chart-5: #00BF63; /* Green */
+
+  /* Custom Sidebar Colors (Adapted for dark theme and design) */
+  --color-sidebar: #0F1A2D; /* Slightly darker than main background for sidebar */
+  --color-sidebar-foreground: #F8FAFC;
+  --color-sidebar-primary: #FFD700; /* Stellar Gold for active sidebar items */
+  --color-sidebar-primary-foreground: #0B1426;
+  --color-sidebar-accent: #2A2F42;
+  --color-sidebar-accent-foreground: #F8FAFC;
+  --color-sidebar-border: #2A2F42;
+  --color-sidebar-ring: #FFD700;
+
+  /* Shadcn/UI Radius & Animations */
+  --radius-lg: 0.5rem;
+  --radius-md: calc(0.5rem - 2px);
+  --radius-sm: calc(0.5rem - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  /* Font Families */
+  --font-sans: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-heading: "Inter", sans-serif;
+
+  /* Semantic Colors from Design System */
+  --color-deep-space-blue: #0B1426;
+  --color-stellar-gold: #FFD700;
+  --color-cosmic-gray: #2A2F42;
+  --color-nebula-purple: #4F46E5;
+  --color-space-white: #F8FAFC;
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border); /* Use border token */
+  }
+}
+
+@layer utilities {
+  body {
+    font-family: var(--font-body);
+  }
+}
+
+@layer base {
+  :root {
+    /* Shadcn/UI CSS Variables */
+    --background: var(--color-background);
+    --foreground: var(--color-foreground);
+
+    --card: var(--color-card);
+    --card-foreground: var(--color-card-foreground);
+
+    --popover: var(--color-popover);
+    --popover-foreground: var(--color-popover-foreground);
+
+    --primary: var(--color-primary);
+    --primary-foreground: var(--color-primary-foreground);
+
+    --secondary: var(--color-secondary);
+    --secondary-foreground: var(--color-secondary-foreground);
+
+    --muted: var(--color-muted);
+    --muted-foreground: var(--color-muted-foreground);
+
+    --accent: var(--color-accent);
+    --accent-foreground: var(--color-accent-foreground);
+
+    --destructive: var(--color-destructive);
+    --destructive-foreground: var(--color-destructive-foreground);
+
+    --border: var(--color-border);
+    --input: var(--color-input);
+    --ring: var(--color-ring);
+
+    --chart-1: var(--color-chart-1);
+    --chart-2: var(--color-chart-2);
+    --chart-3: var(--color-chart-3);
+    --chart-4: var(--color-chart-4);
+    --chart-5: var(--color-chart-5);
+
+    --radius: var(--radius-lg); /* Default general radius */
+
+    /* Custom Sidebar Variables */
+    --sidebar-background: var(--color-sidebar);
+    --sidebar-foreground: var(--color-sidebar-foreground);
+    --sidebar-primary: var(--color-sidebar-primary);
+    --sidebar-primary-foreground: var(--color-sidebar-primary-foreground);
+    --sidebar-accent: var(--color-sidebar-accent);
+    --sidebar-accent-foreground: var(--color-sidebar-accent-foreground);
+    --sidebar-border: var(--color-sidebar-border);
+    --sidebar-ring: var(--color-sidebar-ring);
+  }
+
+  /* No explicit separate dark mode block needed, as the design is inherently dark mode.
+     The :root variables already represent the dark theme. */
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--foreground);
+  }
+
+  a {
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+    color: var(--color-stellar-gold); /* Using direct design system color for hover subtle change */
+  }
+
+  p {
+    line-height: 1.6;
+    color: var(--foreground);
+  }
+
+  /* Specific global styles for the website design */
+  .animated-gradient-text {
+    background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
